@@ -7,44 +7,93 @@
 
   <!-- ===== 디자인(CSS) 시작 ===== -->
   <style>
-    /* 전체 기본값: 글꼴, 색, 여백 초기화 */
+    /* 전체 기본값 */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
-      font-family: -apple-system, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
-      color: #2b2b2b;            /* 글자색: 진한 회색 */
-      background-color: #faf8f5; /* 배경색: 따뜻한 아이보리 */
-      line-height: 1.7;          /* 줄 간격 */
+    html {
+      scroll-behavior: smooth;   /* 메뉴 클릭 시 부드럽게 이동 */
     }
 
-    /* 내용을 가운데로 모으고 좌우 여백을 주는 공통 틀 */
+    body {
+      font-family: -apple-system, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
+      color: #2b2b2b;
+      background-color: #faf8f5;
+      line-height: 1.7;
+    }
+
+    /* 내용을 가운데로 모으는 공통 틀 */
     .container {
       max-width: 720px;
-      margin: 0 auto;     /* 가로 가운데 정렬 */
+      margin: 0 auto;
       padding: 0 24px;
+    }
+
+    /* ===== 상단 메뉴(네비게이션) ===== */
+    .nav {
+      position: sticky;   /* 스크롤해도 위에 붙어 있음 */
+      top: 0;
+      background-color: rgba(250, 248, 245, 0.9);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #e7e2da;
+      z-index: 10;
+    }
+    .nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    .nav .brand {
+      font-weight: 700;
+      font-size: 17px;
+    }
+    .nav .menu {
+      display: flex;
+      gap: 24px;
+    }
+    .nav .menu a {
+      color: #555;
+      text-decoration: none;
+      font-size: 15px;
+    }
+    .nav .menu a:hover {
+      color: #2b2b2b;
     }
 
     /* ===== 상단(Hero) ===== */
     .hero {
       text-align: center;
-      padding: 120px 24px 90px;
+      padding: 110px 24px 90px;
     }
     .hero h1 {
       font-size: 44px;
       font-weight: 700;
       letter-spacing: -0.5px;
     }
-    .hero .tagline {
-      margin-top: 16px;
-      font-size: 18px;
-      color: #777;
+    .hero .lead {
+      margin-top: 20px;
+      font-size: 20px;
+      color: #444;
+    }
+    .hero .lead .sub {
+      display: block;
+      margin-top: 6px;
+      font-size: 17px;
+      color: #888;
+    }
+    .hero .en {
+      margin-top: 18px;
+      font-size: 15px;
+      font-style: italic;
+      color: #b0a99e;
+      letter-spacing: 0.3px;
     }
 
-    /* 구역 사이를 나누는 가는 선 */
+    /* 구역 사이 가는 선 */
     .divider {
       height: 1px;
       background-color: #e7e2da;
@@ -52,39 +101,50 @@
       margin: 0 auto;
     }
 
-    /* ===== 각 구역(섹션) 공통 ===== */
+    /* ===== 각 구역 공통 ===== */
     section {
-      padding: 64px 0;
+      padding: 72px 0;
     }
     section h2 {
       font-size: 24px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
     }
     section p {
       color: #555;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
 
     /* 서비스 목록 */
-    .services ul {
-      list-style: none;
-    }
-    .services li {
-      padding: 14px 0;
+    .services .item {
+      padding: 20px 0;
       border-bottom: 1px solid #eee;
-      color: #555;
+    }
+    .services .item:last-child {
+      border-bottom: none;
+    }
+    .services .item strong {
+      display: block;
+      color: #2b2b2b;
+      font-size: 17px;
+      margin-bottom: 4px;
+    }
+    .services .item span {
+      color: #777;
     }
 
-    /* 연락처 링크 */
+    /* 연락처 */
     .contact a {
       color: #2b2b2b;
       text-decoration: underline;
     }
+    .contact .muted {
+      color: #aaa;
+    }
 
-    /* 맨 아래 저작권 */
+    /* 맨 아래 */
     footer {
       text-align: center;
-      padding: 40px 24px;
+      padding: 48px 24px;
       color: #aaa;
       font-size: 14px;
     }
@@ -94,44 +154,69 @@
 
 <body>
 
-  <!-- 상단: 제목 + 한 줄 소개 -->
+  <!-- 상단 메뉴 -->
+  <nav class="nav">
+    <div class="container">
+      <span class="brand">thread &amp; flow</span>
+      <div class="menu">
+        <a href="#about">소개</a>
+        <a href="#services">서비스</a>
+        <a href="#contact">연락처</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 상단: 제목 + 소개 문장 -->
   <header class="hero">
     <h1>thread &amp; flow</h1>
-    <p class="tagline">한 줄 소개를 여기에 적으세요</p>
+    <p class="lead">
+      흩어진 것들을 꿰어 연결합니다.
+      <span class="sub">그 사이로 신뢰와 가능성이 흐르도록.</span>
+    </p>
+    <p class="en">Where threads meet and become flow.</p>
   </header>
 
   <div class="divider"></div>
 
   <!-- 소개 -->
-  <section class="about">
+  <section id="about" class="about">
     <div class="container">
       <h2>소개</h2>
-      <p>여기에 thread &amp; flow가 어떤 곳인지 소개를 적으세요.</p>
-      <p>어떤 일을 하고, 어떤 가치를 추구하는지 자유롭게 채워 넣으면 됩니다.</p>
+      <p>thread &amp; flow는 사람과 사람, 경험과 경험 사이의 막힌 자리를 잇습니다.</p>
+      <p>우리는 중심에 서기보다, 흐름이 지나갈 통로와 여백을 설계합니다.</p>
+      <p>그 시작은 청소년, 그리고 그 곁에서 함께 자라는 부모와 어른들입니다.</p>
     </div>
   </section>
 
   <div class="divider"></div>
 
   <!-- 서비스 -->
-  <section class="services">
+  <section id="services" class="services">
     <div class="container">
       <h2>서비스</h2>
-      <ul>
-        <li>서비스 1 — 설명을 여기에 적으세요</li>
-        <li>서비스 2 — 설명을 여기에 적으세요</li>
-        <li>서비스 3 — 설명을 여기에 적으세요</li>
-      </ul>
+      <div class="item">
+        <strong>청소년의 목소리 워크숍</strong>
+        <span>청소년이 자기 생각을 안전하게 꺼내고 나눌 수 있는 자리를 만듭니다.</span>
+      </div>
+      <div class="item">
+        <strong>부모를 위한 언어와 질문</strong>
+        <span>아이와 연결되는 대화의 구조와 질문을 함께 찾습니다.</span>
+      </div>
+      <div class="item">
+        <strong>연결의 자리 설계 · 퍼실리테이션</strong>
+        <span>흩어진 목소리가 서로 통하도록 프로그램과 자리를 설계합니다.</span>
+      </div>
     </div>
   </section>
 
   <div class="divider"></div>
 
   <!-- 연락처 -->
-  <section class="contact">
+  <section id="contact" class="contact">
     <div class="container">
       <h2>연락처</h2>
       <p>이메일: <a href="mailto:jin.g.seo@gmail.com">jin.g.seo@gmail.com</a></p>
+      <p class="muted">인스타그램 — 준비되면 연결할 예정입니다.</p>
     </div>
   </section>
 
