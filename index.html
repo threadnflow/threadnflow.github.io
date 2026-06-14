@@ -4,8 +4,140 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>thread &amp; flow</title>
+
+  <!-- ===== 디자인(CSS) 시작 ===== -->
+  <style>
+    /* 전체 기본값: 글꼴, 색, 여백 초기화 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, "Helvetica Neue", "Apple SD Gothic Neo", sans-serif;
+      color: #2b2b2b;            /* 글자색: 진한 회색 */
+      background-color: #faf8f5; /* 배경색: 따뜻한 아이보리 */
+      line-height: 1.7;          /* 줄 간격 */
+    }
+
+    /* 내용을 가운데로 모으고 좌우 여백을 주는 공통 틀 */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;     /* 가로 가운데 정렬 */
+      padding: 0 24px;
+    }
+
+    /* ===== 상단(Hero) ===== */
+    .hero {
+      text-align: center;
+      padding: 120px 24px 90px;
+    }
+    .hero h1 {
+      font-size: 44px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+    .hero .tagline {
+      margin-top: 16px;
+      font-size: 18px;
+      color: #777;
+    }
+
+    /* 구역 사이를 나누는 가는 선 */
+    .divider {
+      height: 1px;
+      background-color: #e7e2da;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* ===== 각 구역(섹션) 공통 ===== */
+    section {
+      padding: 64px 0;
+    }
+    section h2 {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    section p {
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    /* 서비스 목록 */
+    .services ul {
+      list-style: none;
+    }
+    .services li {
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+      color: #555;
+    }
+
+    /* 연락처 링크 */
+    .contact a {
+      color: #2b2b2b;
+      text-decoration: underline;
+    }
+
+    /* 맨 아래 저작권 */
+    footer {
+      text-align: center;
+      padding: 40px 24px;
+      color: #aaa;
+      font-size: 14px;
+    }
+  </style>
+  <!-- ===== 디자인(CSS) 끝 ===== -->
 </head>
+
 <body>
-  <h1>thread &amp; flow</h1>
+
+  <!-- 상단: 제목 + 한 줄 소개 -->
+  <header class="hero">
+    <h1>thread &amp; flow</h1>
+    <p class="tagline">한 줄 소개를 여기에 적으세요</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- 소개 -->
+  <section class="about">
+    <div class="container">
+      <h2>소개</h2>
+      <p>여기에 thread &amp; flow가 어떤 곳인지 소개를 적으세요.</p>
+      <p>어떤 일을 하고, 어떤 가치를 추구하는지 자유롭게 채워 넣으면 됩니다.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 서비스 -->
+  <section class="services">
+    <div class="container">
+      <h2>서비스</h2>
+      <ul>
+        <li>서비스 1 — 설명을 여기에 적으세요</li>
+        <li>서비스 2 — 설명을 여기에 적으세요</li>
+        <li>서비스 3 — 설명을 여기에 적으세요</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- 연락처 -->
+  <section class="contact">
+    <div class="container">
+      <h2>연락처</h2>
+      <p>이메일: <a href="mailto:jin.g.seo@gmail.com">jin.g.seo@gmail.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 thread &amp; flow
+  </footer>
+
 </body>
 </html>
