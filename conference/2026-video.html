@@ -9,6 +9,7 @@
 <style>
   :root{--bg:#1F2A33;--panel:#28353d;--fg:#EEF3F1;--sub:#9FB2B0;--accent:#7FB5AC}
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   html,body{height:100%}
   body{background:var(--bg);color:var(--fg);font-family:'Noto Sans KR',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:16px}
   h1{font-size:20px;font-weight:700;color:var(--sub);letter-spacing:.04em;text-align:center}
@@ -62,12 +63,23 @@
     idx=i;started=true;paused=false;document.getElementById('pause').textContent='일시정지';
     document.getElementById('cover').hidden=true;
     var g=SEGS[i],o={videoId:VIDEO,startSeconds:g.s};if(g.e)o.endSeconds=g.e;
-    player.loadVideoById(o);mark();msg.textContent='';
+    lastGo=Date.now();player.loadVideoById(o);mark();msg.textContent='';
   }
+  var lastGo=0;
+  function finishSeg(){
+    if(!started||Date.now()-lastGo<2500)return;
+    var g=SEGS[idx], t=player.getCurrentTime();
+    if(g.e&&t<g.e-1.5)return;
+    if(idx<SEGS.length-1){go(idx+1);} else {started=false;msg.textContent='영상이 모두 끝났어요.';}
+  }
+  setInterval(function(){
+    if(!ready||!started||paused)return;
+    var g=SEGS[idx]; if(g.e&&player.getCurrentTime()>=g.e-0.2&&Date.now()-lastGo>2500){finishSeg();}
+  },400);
   window.onYouTubeIframeAPIReady=function(){
     player=new YT.Player('player',{videoId:VIDEO,playerVars:{rel:0,modestbranding:1,playsinline:1,start:0,end:148},
       events:{onReady:function(){ready=true;},
-        onStateChange:function(ev){ if(ev.data===YT.PlayerState.ENDED&&started){ if(idx<SEGS.length-1){go(idx+1);} else {msg.textContent='영상이 모두 끝났어요.';} } },
+        onStateChange:function(ev){ if(ev.data===YT.PlayerState.ENDED){ finishSeg(); } },
         onError:function(ev){msg.textContent='재생 오류가 났어요 (코드 '+ev.data+'). 유튜브에서 직접 열어 주세요: youtu.be/'+VIDEO;}}});
   };
   document.getElementById('start').onclick=function(){go(0)};
